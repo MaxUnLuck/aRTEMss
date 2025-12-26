@@ -1,0 +1,373 @@
+﻿<Window x:Class="greenhouse.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:greenhouse"
+        mc:Ignorable="d"
+        Title="Управление УФ и ИК" 
+        MinHeight="650" MinWidth="800" 
+        Height="620" Width="780"
+        Background="#FFFFFFFF">
+
+    <Grid Margin="0,0,0,79">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="0" 
+                Background="#F5F5F5" 
+                Margin="20,20,20,10" 
+                Padding="20,15"
+                CornerRadius="8">
+            <Grid Margin="35,0,55,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="btnStart" 
+                       Grid.Column="0"
+                       Content="СТАРТ" 
+                       MinWidth="120" 
+                       Height="36"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Background="#4CAF50"
+                       Foreground="White"
+                       BorderThickness="0"
+                       Click="btnStart_Click"
+                       Margin="0,0,20,0" Cursor="IBeam"/>
+
+                <Button x:Name="btnStop" 
+                       Grid.Column="1"
+                       Content="СТОП" 
+                       MinWidth="120" 
+                       Height="36"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Background="#9E9E9E"
+                       Foreground="White"
+                       BorderThickness="0"
+                       IsEnabled="False"
+                       Click="btnStop_Click"/>
+
+                <TextBlock x:Name="tBSimulationTime" 
+                          Grid.Column="2"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Right"
+                          FontSize="14"
+                          Text="Время: 05:30"/>
+            </Grid>
+        </Border>
+
+        <!-- Система УФ -->
+        <Border Grid.Row="1" 
+                Background="#FFFFFF" 
+                Margin="20,0,20,10" 
+                Padding="20,15"
+                CornerRadius="8"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="УФ система" 
+                          FontWeight="SemiBold" 
+                          FontSize="14"
+                          VerticalAlignment="Center"
+                          Margin="0,0,20,0"/>
+
+                <Border Grid.Column="1" 
+                        Background="#F5F5F5" 
+                        CornerRadius="4"
+                        BorderBrush="#E0E0E0"
+                        BorderThickness="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        Width="100"
+                        Height="30">
+                    <TextBlock x:Name="tBUvValue"
+                              Text="0 мин"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              FontSize="14"
+                              FontWeight="SemiBold"/>
+                </Border>
+
+                <Grid Grid.Column="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="tBUVState" 
+                              Text="Выкл." 
+                              Foreground="#FFDC3F33"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <TextBlock Grid.Column="1"
+                              Text="280-315 нм"
+                              VerticalAlignment="Center"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Система ИК -->
+        <Border Grid.Row="2" 
+                Background="#FFFFFF" 
+                Margin="20,0,20,10" 
+                Padding="20,15"
+                CornerRadius="8"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="ИК система" 
+                          FontWeight="SemiBold" 
+                          FontSize="14"
+                          VerticalAlignment="Center"
+                          Margin="0,0,20,0"/>
+
+                <Border Grid.Column="1" 
+                        Background="#F5F5F5" 
+                        CornerRadius="4"
+                        BorderBrush="#E0E0E0"
+                        BorderThickness="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        Width="100"
+                        Height="30">
+                    <TextBlock x:Name="tBIkValue"
+                              Text="0 мин"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              FontSize="14"
+                              FontWeight="SemiBold"/>
+                </Border>
+
+                <Grid Grid.Column="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="tBIKState" 
+                              Text="Выкл." 
+                              Foreground="#FFDC3F33"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <TextBlock Grid.Column="1"
+                              Text="780-1000 нм"
+                              VerticalAlignment="Center"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Система CO₂ -->
+        <Border Grid.Row="3" 
+                Background="#FFFFFF" 
+                Margin="20,0,20,10" 
+                Padding="20,15"
+                CornerRadius="8"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="CO₂ система" 
+                          FontWeight="SemiBold" 
+                          FontSize="14"
+                          VerticalAlignment="Center"
+                          Margin="0,0,20,0"/>
+
+                <Border Grid.Column="1" 
+                        Background="#F5F5F5" 
+                        CornerRadius="4"
+                        BorderBrush="#E0E0E0"
+                        BorderThickness="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        Width="100"
+                        Height="30">
+                    <TextBlock x:Name="tBCo2Value"
+                              Text="300 ppm"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Center"
+                              FontSize="14"
+                              FontWeight="SemiBold"/>
+                </Border>
+
+                <Grid Grid.Column="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="tBCO2State" 
+                              Text="Выкл." 
+                              Foreground="#FFDC3F33"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <TextBlock Grid.Column="1"
+                              Text="Норма: 800-1200 ppm"
+                              VerticalAlignment="Center"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Показатели - в одну строку -->
+        <Border Grid.Row="4" 
+                Background="#F5F5F5" 
+                Margin="20,0,20,76" 
+                Padding="20"
+                CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- CO₂ -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                              Text="CO₂"
+                              HorizontalAlignment="Center"
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+
+                    <Border Grid.Row="1"
+                            Background="#E3F2FD"
+                            CornerRadius="6"
+                            BorderBrush="#2196F3"
+                            BorderThickness="1"
+                            Width="120"
+                            Height="60">
+                        <TextBlock x:Name="tBCO2Value"
+                                  Text="300 ppm"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  FontSize="18"
+                                  FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+
+                <!-- Облачность -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                              Text="Облачность"
+                              HorizontalAlignment="Center"
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+
+                    <Border Grid.Row="1"
+                            Background="#F3E5F5"
+                            CornerRadius="6"
+                            BorderBrush="#9C27B0"
+                            BorderThickness="1"
+                            Width="120"
+                            Height="60">
+                        <TextBlock x:Name="tBCloudsValue"
+                                  Text="0%"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  FontSize="18"
+                                  FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+
+                <!-- Температура -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                              Text="Температура"
+                              HorizontalAlignment="Center"
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+
+                    <Border Grid.Row="1"
+                            Background="#FFF3E0"
+                            CornerRadius="6"
+                            BorderBrush="#FF9800"
+                            BorderThickness="1"
+                            Width="120"
+                            Height="60">
+                        <TextBlock x:Name="tBTemperature"
+                                  Text="24.5°C"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  FontSize="18"
+                                  FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+
+                <!-- Влажность -->
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                              Text="Влажность"
+                              HorizontalAlignment="Center"
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+
+                    <Border Grid.Row="1"
+                            Background="#E8F5E8"
+                            CornerRadius="6"
+                            BorderBrush="#4CAF50"
+                            BorderThickness="1"
+                            Width="120"
+                            Height="60">
+                        <TextBlock x:Name="tBHumidity"
+                                  Text="65%"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  FontSize="18"
+                                  FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
